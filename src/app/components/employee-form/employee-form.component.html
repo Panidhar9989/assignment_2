@@ -1,0 +1,82 @@
+<div class="form-container">
+  <h2>{{ isEdit ? 'Edit' : 'Add' }} Employee</h2>
+
+  <div *ngIf="error" class="error-box">
+    <strong>Error:</strong> {{ error }}
+  </div>
+
+  <div *ngIf="isLoading" class="loading">Loading...</div>
+
+  <form [formGroup]="employeeForm" (ngSubmit)="submit()" *ngIf="!isLoading" class="form">
+
+    <div class="form-group">
+      <label>Name *</label>
+      <input 
+        formControlName="name" 
+        placeholder="Enter employee name"
+        [class.error]="employeeForm.get('name')?.invalid && (employeeForm.get('name')?.touched || submitted)"
+      />
+      <div class="error-message" *ngIf="employeeForm.get('name')?.invalid && (employeeForm.get('name')?.touched || submitted)">
+        Name is required
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Email *</label>
+      <input 
+        formControlName="email" 
+        type="email"
+        placeholder="Enter email address"
+        [class.error]="employeeForm.get('email')?.invalid && (employeeForm.get('email')?.touched || submitted)"
+      />
+      <div class="error-message" *ngIf="employeeForm.get('email')?.invalid && (employeeForm.get('email')?.touched || submitted)">
+        <span *ngIf="employeeForm.get('email')?.errors?.['required']">Email is required</span>
+        <span *ngIf="employeeForm.get('email')?.errors?.['email']">Valid email is required</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Department *</label>
+      <input 
+        formControlName="department" 
+        placeholder="Enter department"
+        [class.error]="employeeForm.get('department')?.invalid && (employeeForm.get('department')?.touched || submitted)"
+      />
+      <div class="error-message" *ngIf="employeeForm.get('department')?.invalid && (employeeForm.get('department')?.touched || submitted)">
+        Department is required
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Salary *</label>
+      <input 
+        type="number" 
+        formControlName="salary" 
+        placeholder="Enter salary"
+        [class.error]="employeeForm.get('salary')?.invalid && (employeeForm.get('salary')?.touched || submitted)"
+      />
+      <div class="error-message" *ngIf="employeeForm.get('salary')?.invalid && (employeeForm.get('salary')?.touched || submitted)">
+        <span *ngIf="employeeForm.get('salary')?.errors?.['required']">Salary is required</span>
+        <span *ngIf="employeeForm.get('salary')?.errors?.['min']">Minimum salary is 1000</span>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button 
+        type="submit" 
+        [disabled]="isLoading || employeeForm.invalid"
+        class="btn-primary"
+      >
+        {{ isLoading ? 'Saving...' : 'Save' }}
+      </button>
+      <button 
+        type="button" 
+        (click)="cancel()"
+        class="btn-secondary"
+        [disabled]="isLoading"
+      >
+        Cancel
+      </button>
+    </div>
+  </form>
+</div>

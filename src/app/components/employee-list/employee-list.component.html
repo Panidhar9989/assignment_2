@@ -1,0 +1,36 @@
+<div class="container">
+  <h2>Employee Directory</h2>
+
+  <input type="text"
+         placeholder="Search..."
+         [(ngModel)]="searchText"
+         class="search"/>
+
+  <button routerLink="/add">Add Employee</button>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Department</th>
+        <th>Salary</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let emp of employees | filter:searchText">
+        <td>{{ emp.name }}</td>
+        <td>{{ emp.email }}</td>
+        <td><app-badge [text]="emp.department"></app-badge></td>
+        <td>{{ emp.salary }}</td>
+        <td>
+          <button (click)="detail(emp.id!)">View</button>
+          <button (click)="edit(emp.id!)">Edit</button>
+          <button (click)="deleteEmployee(emp.id!)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

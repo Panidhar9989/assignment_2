@@ -1,0 +1,39 @@
+{
+  "employees": [
+    {
+      "name": "Panidhar",
+      "email": "panidhar@gmail.com",
+      "department": "IT",
+      "salary": 45000,
+      "id": "1"
+    },
+    {
+      "id": "2",
+      "name": "Ravi Kumar",
+      "email": "ravi@gmail.com",
+      "department": "HR",
+      "salary": 38000
+    },
+    {
+      "id": "3",
+      "name": "Sneha Reddy",
+      "email": "sneha@gmail.com",
+      "department": "Finance",
+      "salary": 52000
+    },
+    {
+      "id": "4",
+      "name": "Kiran",
+      "email": "kiran@gmail.com",
+      "department": "IT",
+      "salary": 60000
+    },
+    {
+      "id": "5",
+      "name": "Anjali",
+      "email": "anjali@gmail.com",
+      "department": "Marketing",
+      "salary": 41000
+    }
+  ]
+}

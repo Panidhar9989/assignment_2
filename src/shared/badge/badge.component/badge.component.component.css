@@ -1,0 +1,12 @@
+.badge {
+  background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-block;
+  box-shadow: 0 2px 4px rgba(26, 58, 82, 0.15);
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}

@@ -1,0 +1,39 @@
+<div class="detail-container">
+  <div class="detail-header">
+    <button class="btn-back" (click)="back()">← Back</button>
+    <h2>Employee Details</h2>
+  </div>
+
+  <div *ngIf="error" class="error-box">
+    <strong>Error:</strong> {{ error }}
+  </div>
+
+  <div *ngIf="isLoading && !error" class="loading">Loading employee details...</div>
+
+  <div *ngIf="employee && !isLoading" class="detail-card">
+    <div class="detail-field">
+      <label>Name:</label>
+      <span class="value">{{ employee.name }}</span>
+    </div>
+
+    <div class="detail-field">
+      <label>Email:</label>
+      <span class="value">{{ employee.email }}</span>
+    </div>
+
+    <div class="detail-field">
+      <label>Department:</label>
+      <app-badge [text]="employee.department"></app-badge>
+    </div>
+
+    <div class="detail-field">
+      <label>Salary:</label>
+      <span class="value salary">{{ employee.salary | currency }}</span>
+    </div>
+
+    <div class="detail-actions">
+      <button class="btn-edit" (click)="edit()">Edit</button>
+      <button class="btn-delete" (click)="delete()">Delete</button>
+    </div>
+  </div>
+</div>
